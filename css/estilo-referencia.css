@@ -1,0 +1,102 @@
+/* =========================================================
+   SLOTS DE ESTILO: todo lo que depende de las fotos de referencia.
+   Para cambiar el acabado basta con tocar este archivo.
+   TODO(referencias): el acabado NO es definitivo; ajustar aquí
+   fondo, marcos, trazos y paleta cuando se apruebe el arte.
+   ========================================================= */
+:root {
+  /* --- Imágenes (rutas relativas a este archivo) --- */
+  --slot-pagina-izq: url("../img/pagina-izq.jpg");
+  --slot-pagina-der: url("../img/pagina-der.jpg");
+  --slot-guarda-izq: url("../img/guarda-izq.jpg");
+  --slot-guarda-der: url("../img/guarda-der.jpg");
+  /* TODO(referencias): foto o ilustración del interior de la forja.
+     Ejemplo: --slot-fondo-vineta: url("../img/forja.webp"); */
+  --slot-fondo-vineta: none;
+  /* TODO(referencias): imagen de la mesa o pared detrás del libro. */
+  --slot-fondo-escena: url("../img/mesa.jpg");
+
+  /* --- Noche y luz de vela --- */
+  --noche: 6 10 24;                 /* color de la oscuridad (R G B) */
+  --luz-vela: 255 158 58;           /* color de la luz (R G B) */
+  --penumbra-libro: .4;             /* oscuridad en el borde lejano del libro (0 a 1) */
+  --penumbra-borde: .9;             /* oscuridad en el contorno de la pantalla */
+
+  /* --- Paleta tomada de las referencias --- */
+  --tinta: #2a1a10;
+  --tinta-suave: #5b3d26;
+  --pergamino: #f0dfb8;
+  --pergamino-claro: #fbf1d6;
+  --cuero: #b87a2a;
+  --metal: #8e938f;
+  --metal-claro: #b9bdb6;
+  --pizarra: #35444a;
+  --pizarra-honda: #263237;
+  --brasa: #a8320f;
+
+  /* Un color por pareja de lados correspondientes */
+  --lado-ab: #a8320f;
+  --lado-bc: #17596a;
+  --lado-ca: #5a5709;
+
+  /* --- Trazos --- */
+  --trazo-grueso: 4;
+  --trazo-medio: 2.6;
+  --trazo-fino: 1.4;
+
+  /* --- Marcos --- */
+  --marco-grosor: calc(3 * var(--u));
+  --marco-radio: calc(3 * var(--u));
+
+  /* --- Letra --- */
+  --letra: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+
+  /* Contorno rasgado de cada hoja, calcado de libro-abierto.webp */
+  --contorno-izq: polygon(9.4% 3.31%, 19.74% 3.79%, 29.32% 3.47%, 48.87% 2.21%, 58.27% 1.1%, 67.67% .32%, 75.19% .32%, 77.44% .79%, 80.26% .47%, 86.47% 1.26%, 93.98% 2.84%, 100% 5.52%, 100% 99.53%, 95.86% 97.32%, 90.23% 96.06%, 78.95% 95.27%, 66.73% 95.11%, 62.41% 94.64%, 60.15% 95.58%, 48.87% 96.37%, 36.65% 97.16%, 32.89% 97%, 29.14% 97.48%, 20.68% 97.63%, 18.8% 96.53%, 16.92% 97.79%, .38% 97.32%, .56% 90.54%, 1.88% 81.07%, 3.38% 71.61%, 3.76% 62.15%, 4.32% 51.89%, 5.83% 48.74%, 5.83% 41.64%, 6.95% 33.75%, 8.08% 24.29%, 9.02% 21.14%, 8.08% 17.19%, 8.65% 11.67%);
+  --contorno-der: polygon(0% 5.52%, 3.38% 3.31%, 9.02% 1.74%, 16.17% .79%, 17.48% 1.42%, 20.3% .47%, 27.82% .32%, 42.86% 1.26%, 61.65% 2.84%, 69.55% 3.15%, 71.8% 3.79%, 74.44% 3.31%, 90.23% 3.31%, 90.79% 3.79%, 91.73% 13.25%, 91.73% 17.98%, 90.6% 20.35%, 92.67% 22.71%, 93.61% 33.75%, 94.36% 44.79%, 95.86% 58.99%, 96.99% 71.61%, 96.62% 73.19%, 98.31% 81.07%, 99.25% 93.69%, 99.44% 97.48%, 79.89% 97.63%, 77.07% 96.85%, 74.44% 97.48%, 54.14% 96.37%, 33.46% 95.11%, 25.94% 95.11%, 17.67% 95.43%, 16.17% 94.64%, 15.23% 95.27%, 14.29% 94.01%, 12.97% 95.9%, 5.26% 97.16%, 0% 99.53%);
+}
+
+/* Mesa detrás del libro, de noche. js/luz.js calcula --x, --y (posición de la
+   llama) y --rx, --ry (alcance de la luz). */
+.slot-fondo {
+  background:
+    radial-gradient(ellipse var(--rx, 1200px) var(--ry, 700px) at var(--x, 0) var(--y, 30%),
+      rgb(var(--luz-vela) / .2), rgb(var(--luz-vela) / .05) 25%, rgb(var(--noche) / .46) 58%, rgb(var(--noche) / .8)),
+    var(--slot-fondo-escena) center / cover, #2a1c14;
+}
+
+/* Oscuridad que cubre también el libro */
+.slot-penumbra {
+  background: radial-gradient(ellipse var(--rx) var(--ry) at var(--x) var(--y),
+    transparent 12%, rgb(var(--noche) / .05) 30%, rgb(var(--noche) / .16) 54%,
+    rgb(var(--noche) / var(--penumbra-libro)) 78%, rgb(var(--noche) / .66) 92%, rgb(var(--noche) / var(--penumbra-borde)) 112%);
+}
+
+/* Halo cálido alrededor de la llama */
+.slot-resplandor {
+  background:
+    radial-gradient(circle 190px at var(--x) var(--y), rgb(255 190 100 / .3), rgb(var(--luz-vela) / .15) 40%, transparent),
+    radial-gradient(ellipse calc(var(--rx) * .72) calc(var(--ry) * .85) at var(--x) var(--y), rgb(var(--luz-vela) / .3), rgb(var(--luz-vela) / .1) 50%, transparent);
+}
+
+/* Viñeta de la forja */
+.slot-vineta {
+  background-color: #d9893a;
+  background-image: var(--slot-fondo-vineta),
+    radial-gradient(circle, rgb(110 45 10 / .38) 1.1px, transparent 1.5px);
+  background-size: cover, 6px 6px;
+  background-position: center;
+}
+
+/* Marco entintado: viñetas, globos y ranuras */
+.slot-marco {
+  border: var(--marco-grosor) solid var(--tinta);
+  border-radius: var(--marco-radio);
+}
+
+/* Trazos de tinta para todos los SVG */
+.trazo { fill: none; stroke: var(--tinta); stroke-width: var(--trazo-medio); stroke-linecap: round; stroke-linejoin: round; }
+.trazo-grueso { stroke-width: var(--trazo-grueso); }
+.trazo-fino { stroke-width: var(--trazo-fino); }
+.metal { fill: var(--metal); }
+.metal-claro { fill: var(--metal-claro); }
