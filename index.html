@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Libro Interactivo de Dragones</title>
+  <link rel="stylesheet" href="css/estilo-referencia.css">
+  <link rel="stylesheet" href="css/libro.css">
+</head>
+<body>
+<div class="mesa slot-fondo" aria-hidden="true"></div>
+
+<!-- Vela: cera y plato (vela.png), luz dentro de la cera (vela-brillo.png) y fuego (js/luz.js) -->
+<div class="vela" aria-hidden="true">
+  <img src="img/vela.png" alt="">
+  <img class="vela-brillo" src="img/vela-brillo.png" alt="">
+</div>
+<canvas class="llama" id="llama" aria-hidden="true"></canvas>
+
+<main class="libro" data-estado="cerrado">
+  <!-- PORTADA Y APERTURA: cerrado, abriendo, abierto -->
+  <div class="portada-texto">
+    <h1>
+      <span data-rotulo="Libro"></span>
+      <span data-rotulo="interactivo"></span>
+      <span data-rotulo="de dragones"></span>
+    </h1>
+    <p class="subtitulo">La semejanza de triángulos dentro de una gran historia</p>
+    <p>Matemática, 8.º año</p>
+    <button class="boton" id="abrir">Abrir el libro</button>
+  </div>
+  <div class="sombra"></div>
+  <img class="tomo-abierto" src="img/libro-abierto.png" alt="">
+  <!-- El libro que se abre (js/apertura.js): base, tres hojas y tapa giran sobre el lomo -->
+  <div class="apertura" aria-hidden="true">
+    <div class="volumen">
+      <div class="base-cerrada">
+        <img class="cerrado-img" src="img/libro-cerrado.png" alt="">
+        <img class="cerrado-img tomo-brillo" src="img/libro-cerrado-brillo.png" alt="">
+      </div>
+      <div class="base-abierta interior"><img src="img/libro-abierto.png" alt=""></div>
+      <div class="hoja"><div class="cara interior"><i class="papel der-blanca"></i></div><div class="cara dorso interior"><i class="papel izq-blanca"></i></div></div>
+      <div class="hoja"><div class="cara interior"><i class="papel der-blanca"></i></div><div class="cara dorso interior"><i class="papel izq-blanca"></i></div></div>
+      <div class="hoja"><div class="cara interior"><i class="papel der-blanca"></i></div><div class="cara dorso interior"><i class="papel izq-dragones"></i></div></div>
+      <div class="sombra-tapa interior"></div>
+      <div class="tapa">
+        <div class="cara">
+          <img class="cerrado-img recorte" src="img/libro-cerrado.png" alt="">
+          <img class="cerrado-img recorte tomo-brillo" src="img/libro-cerrado-brillo.png" alt="">
+        </div>
+        <div class="cara dorso interior"><img src="img/libro-abierto.png" alt=""><i class="papel izq-blanca"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hojas">
+    <!-- DOBLE 0: guardas ilustradas -->
+    <section class="pagina izq guarda" data-doble="0" role="img" aria-label="Página antigua con dibujos de dragones"><canvas data-lamina="guardaIzq"></canvas></section>
+    <section class="pagina der guarda" data-doble="0" role="img" aria-label="Página antigua con más dibujos de dragones"><canvas data-lamina="guardaDer"></canvas></section>
+
+    <!-- ESCENA 1: APERTURA EN LA FORJA -->
+    <section class="pagina izq forja" data-doble="1">
+      <h2 class="paso"><span data-rotulo="En la forja"></span></h2>
+      <!-- TODO(referencias): el fondo de la viñeta se cambia en --slot-fondo-vineta -->
+      <div class="vineta slot-marco slot-vineta paso">
+        <img src="img/bocon-presenta.webp" alt="Bocón extiende la mano para mostrar su taller.">
+      </div>
+      <p class="globo slot-marco pico-arriba paso">
+        <strong>Bocón:</strong> ¡Adelante, Hipo! Aquí el metal se corta para hacer piezas que abren, sujetan y protegen.
+      </p>
+      <p class="cierre paso">Cada pieza empieza como un dibujo. Antes de cortar, Bocón mira dos cosas: qué <b>forma</b> tiene y cuánto <b>mide</b>.</p>
+    </section>
+
+    <section class="pagina der" data-doble="1">
+      <h2 class="paso"><span data-rotulo="Cortes y piezas"></span></h2>
+      <div class="banco">
+        <div>
+      <p class="paso">Toque cada pieza para descubrir su forma.</p>
+      <!-- TODO(referencias): cambiar cada <svg> por la ilustración final de la pieza -->
+      <ul class="piezas paso">
+        <li><button class="pieza" data-pieza="bisagra" aria-pressed="false">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <path class="trazo metal" d="M6 12h46v66H6zM68 12h46v66H68z"/>
+            <path class="trazo metal-claro" d="M52 7h16v76H52z"/>
+            <path class="trazo" d="M52 26h16M52 45h16M52 64h16"/>
+            <path class="trazo trazo-fino" d="M10 70l9-12M16 72l12-16M99 30l10-13M104 34l6-8"/>
+            <g class="trazo" style="fill:var(--tinta)"><circle cx="22" cy="28" r="3"/><circle cx="36" cy="62" r="3"/><circle cx="84" cy="28" r="3"/><circle cx="98" cy="62" r="3"/></g>
+            <path class="figura" pathLength="1" d="M6 12h46v66H6z"/><path class="figura" pathLength="1" d="M68 12h46v66H68z"/>
+          </svg>Bisagra</button></li>
+        <li><button class="pieza" data-pieza="cantonera" aria-pressed="false">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <path class="trazo metal" d="M10 82L40 8l72 74z"/>
+            <path class="trazo metal-claro" d="M24 74l19-46 44 46z"/>
+            <path class="trazo trazo-fino" d="M34 70l9-14M42 71l12-18M52 72l9-12"/>
+            <g class="trazo" style="fill:var(--tinta)"><circle cx="40" cy="20" r="2.4"/><circle cx="19" cy="76" r="2.4"/><circle cx="97" cy="77" r="2.4"/></g>
+            <path class="figura" pathLength="1" d="M10 82L40 8l72 74z"/>
+          </svg>Cantonera</button></li>
+        <li><button class="pieza" data-pieza="aldaba" aria-pressed="false">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <circle class="trazo metal" cx="60" cy="54" r="33"/>
+            <circle class="trazo" cx="60" cy="54" r="21" style="fill:var(--pergamino)"/>
+            <path class="trazo metal-claro" d="M44 4h32l-5 25H49z"/>
+            <path class="trazo trazo-fino" d="M33 62l8-2M36 70l8-5M42 77l6-7"/>
+            <circle class="trazo" cx="60" cy="13" r="2.6" style="fill:var(--tinta)"/>
+            <circle class="figura" pathLength="1" cx="60" cy="54" r="33"/>
+          </svg>Aldaba</button></li>
+        <li><button class="pieza" data-pieza="tuerca" aria-pressed="false">
+          <svg viewBox="0 0 120 90" aria-hidden="true">
+            <path class="trazo metal" d="M100 45L80 79.6H40L20 45l20-34.6h40z"/>
+            <circle class="trazo metal-claro" cx="60" cy="45" r="24"/>
+            <circle class="trazo" cx="60" cy="45" r="16" style="fill:var(--pergamino)"/>
+            <path class="trazo trazo-fino" d="M30 52l7 12M35 50l6 13M78 20l7 10"/>
+            <path class="figura" pathLength="1" d="M100 45L80 79.6H40L20 45l20-34.6h40z"/>
+          </svg>Tuerca</button></li>
+      </ul>
+      <p class="nota paso" id="nota-pieza" aria-live="polite">Algunas sirven para puertas, otras para muebles y otras para libros como este.</p>
+      <p class="globo slot-marco pico-der paso"><strong>Hipo:</strong> ¿Y si necesito la cantonera más grande, pero con la misma forma?</p>
+        </div>
+        <img class="hipo paso" src="img/hipo.png" alt="Hipo, de pie y con los brazos cruzados, escucha con una sonrisa.">
+      </div>
+    </section>
+
+    <!-- ESCENA 2: AMPLIACIÓN -->
+    <section class="pagina izq" data-doble="2">
+      <h2 class="paso"><span data-rotulo="Ampliación"></span><span class="razon"><i>k</i> = 2</span></h2>
+      <p class="paso">El <span class="tri">△<i>ABC</i></span> es la cantonera de Hipo. Cada marca vale 1&nbsp;cm. Queremos otra, el <span class="tri">△<i>A′B′C′</i></span>, con la <b>misma forma</b>, pero con sus <b>lados duplicados</b>. ¿Qué pasa si cada lado se multiplica por 2?</p>
+      <div class="lienzo paso">
+        <svg class="dibujo" id="dibujo" role="img" aria-label="Triángulo ABC y, al aplicar k, su ampliación A′B′C′"></svg>
+        <button class="boton" id="aplicar"></button>
+      </div>
+      <p class="solo-lector" id="aviso-k" aria-live="polite"></p>
+    </section>
+
+    <section class="pagina der" data-doble="2">
+      <h2 class="paso"><span data-rotulo="El patrón"></span></h2>
+      <div id="panel-divisiones" class="sin-aplicar">
+        <p class="paso">Se divide cada lado nuevo entre su lado original.</p>
+        <ul class="divisiones paso" id="divisiones"></ul>
+        <div class="paso" id="antes" style="margin-top:calc(16 * var(--u))">
+          <p>Aplique <i>k</i> = 2 en la otra página para completar las divisiones. ¿Qué cree que tendrán en común?</p>
+        </div>
+        <div class="conclusion" id="despues" hidden>
+          <div>
+            <p class="globo slot-marco pico-der"><strong>Bocón:</strong> ¡Siempre da 2!</p>
+            <p>Ese número que no cambia es la <b>razón de semejanza</b>, <i>k</i> = 2.</p>
+          </div>
+          <img src="img/bocon-festeja.webp" alt="Bocón celebra con el brazo en alto.">
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENA 3: EMPAREJAR LADOS (js/emparejar.js) -->
+    <section class="pagina izq" data-doble="3">
+      <h2 class="paso"><span data-rotulo="Las parejas"></span><span class="razon"><i>k</i> = 3</span></h2>
+      <p class="paso">El <span class="tri">△<i>MNP</i></span> es una ampliación del <span class="tri">△<i>DEF</i></span>. Haga clic en un lado y luego en su <b>lado proporcional</b> del otro triángulo.</p>
+      <div class="lienzo paso">
+        <svg class="dibujo parejas" id="parejas" role="group" aria-label="Triángulos DEF y MNP. Elija un lado de cada uno."></svg>
+        <p class="veredicto slot-marco" id="veredicto" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="pagina der" data-doble="3">
+      <h2 class="paso"><span data-rotulo="La razón"></span></h2>
+      <p class="paso">Cada pareja correcta se anota aquí. La razón debe dar 3.</p>
+      <ul class="divisiones paso" id="razones"></ul>
+      <p class="paso" id="pista-parejas" style="margin-top:calc(16 * var(--u))"><b>Pista:</b> los ángulos con la misma cantidad de arcos son congruentes.</p>
+      <div class="conclusion" id="fin-parejas" hidden>
+        <div>
+          <p class="globo slot-marco pico-der"><strong>Hipo:</strong> ¡Todas dan 3!</p>
+          <p>Los lados son <b>proporcionales</b>, con <i>k</i> = 3.</p>
+          <button class="boton discreto" id="otra-vez">Otra vez</button>
+        </div>
+        <div class="busto"><img src="img/hipo.png" alt="Hipo sonríe."></div>
+      </div>
+    </section>
+
+    <!-- TODO(siguientes actos): añadir aquí las escenas 4 en adelante con
+         data-doble="4", "5"… (una sección .izq y otra .der por cada doble página).
+         Ideas ya abiertas por esta escena: reducción (0 < k < 1), criterios de
+         semejanza y cálculo de un lado desconocido. -->
+  </div>
+</main>
+
+<!-- Sonido: silenciar todo y volumen de la música (js/sonido.js) -->
+<div class="sonido">
+  <button id="mudo" aria-label="Silenciar todo el sonido" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="ondas" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="tacha" d="M16 9l6 6M22 9l-6 6"/></svg>
+  </button>
+  <input type="range" id="volumen" min="0" max="100" step="1" aria-label="Volumen de la música" title="Volumen de la música">
+</div>
+<nav aria-label="Páginas del libro">
+  <button class="boton discreto" id="atras"></button>
+  <span id="progreso" aria-live="polite"></span>
+  <button class="boton" id="adelante"></button>
+</nav>
+
+<div class="iluminacion" aria-hidden="true">
+  <div class="penumbra slot-penumbra"></div>
+  <div class="resplandor slot-resplandor"></div>
+</div>
+
+<script src="js/datos.js"></script>
+<script src="js/rotulos.js"></script>
+<script src="js/texturas.js"></script>
+<script src="js/luz.js"></script>
+<script src="js/dragones.js"></script>
+<script src="js/sonido.js"></script>
+<script src="js/escenas.js"></script>
+<script src="js/emparejar.js"></script>
+<script src="js/apertura.js"></script>
+<script src="js/libro.js"></script>
+</body>
+</html>
